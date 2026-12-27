@@ -1,0 +1,11 @@
+## Describe two states
+
+A transition interpolates a property between an old and a new computed value. The starter defines the resting state and a hover state. The transform shifts the painted result without asking neighboring elements to move. Transition belongs on the resting rule so it can work in both directions.
+
+The custom property holds the movement distance. Var reads it where needed. Changes to that value can affect every dependent declaration within its scope. Keep the value near the component if the design choice is local.
+
+## Respect preferences
+
+Some readers request reduced motion. A later rule matching prefers-reduced-motion can remove animation and displacement while preserving a color change. Avoid communicating essential information through motion or hover alone because a keyboard or touchscreen user may never hover.
+
+Use browser developer tools to emulate reduced motion and compare. Check that the color still changes even when movement stops.

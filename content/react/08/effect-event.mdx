@@ -1,0 +1,18 @@
+## Separate a subscription from its behavior
+
+A timer starts when a component mounts. It should keep ticking when a label changes, but each tick should display the newest label. An effect with an empty dependency list closes over the first render. Adding the label to the dependencies fixes freshness but also restarts the interval on every keystroke.
+
+React 19.2 and later provide useEffectEvent for this pattern. Define the changing behavior in the effect event and invoke it from the effect's subscription. It can read the latest committed values without making that behavior a reason to restart the subscription.
+
+## Decide what is genuinely reactive
+
+In this example the interval length is constant. A changing delay would need to be an effect dependency because the timer itself would have to be recreated. The prefix only affects what a tick prints.
+
+Call effect events only from effects and their callbacks. A click handler should use its own ordinary event function. Never hide a dependency such as a connection address inside an effect event merely to silence a warning.
+
+<details lang="te">
+<summary>తెలుగులో వివరణ</summary>
+
+టైమర్‌ను మళ్లీ ప్రారంభించకుండా తాజా లేబుల్ చదవడానికి useEffectEvent ఉపయోగపడుతుంది. టైమర్ వ్యవధి మారితే మాత్రం పాత టైమర్‌ను తొలగించి కొత్తది పెట్టాలి.
+
+</details>

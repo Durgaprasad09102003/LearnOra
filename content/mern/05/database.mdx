@@ -1,0 +1,15 @@
+## Connect once for a short script
+
+MongoDB stores records called documents in collections. A database groups collections. A Mongoose schema describes how the application expects a document to look. Compiling it into a model gives you operations such as create and find.
+
+Work in a new study folder. Run npm init -y and npm install mongoose. Save the file as study.mjs. Create a private .env file containing MONGODB_URI=mongodb://127.0.0.1:27018/learnora_study when using the local D drive instance. Use 27017 for a standard local service. Keep this exercise separate from the application database.
+
+```sh
+node --env-file=.env study.mjs
+```
+
+## Inspect the write
+
+Await pauses this async sequence until the connection succeeds. Create validates and inserts a document. Find returns matching documents. Lean asks for ordinary objects when you need only to display them. Expect an array containing Read. Open the same database in Compass and inspect the cards collection.
+
+Every run inserts a new document with a separate ID. Equal titles are allowed here. Finally releases the database connection even after a failed write. A long-running server should reuse a connection across requests instead of closing it after each query.

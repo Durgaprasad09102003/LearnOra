@@ -1,0 +1,19 @@
+## Keep the surrounding page usable
+
+An unexpected exception can stop a subtree from producing a result. In the App Router an error.tsx file provides a recovery UI for failures in its nested children. The boundary is a client component because a retry button needs an event handler.
+
+Save the example as app/books/error.tsx. In the same directory create a temporary page.tsx with this content in a disposable exercise project.
+
+```tsx
+export default function Page(){
+  throw new Error("Exercise failure")
+}
+```
+
+Run npm run dev and open /books. Dismiss the development overlay to inspect the fallback. Restore the real page before making a production build.
+
+## Diagnose a retry
+
+The retry callback asks Next to render the affected segment again. A permanent exception will fail again until its cause changes. Offer another route so visitors have a way out. Keep messages safe for public display. Detailed stack traces belong in restricted logs.
+
+An error thrown by a layout in the same segment needs an ancestor boundary. Missing records should usually use the missing-page mechanism instead of pretending the service failed.

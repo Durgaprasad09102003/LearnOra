@@ -1,0 +1,11 @@
+## Think of a library card
+
+A login can give a browser a temporary session identifier. The server looks up the associated user and expiry on later requests. Signing out removes that association. A long-lived account and a temporary session have different lifetimes.
+
+The following local program models the lookup with a Map. Save server.mjs and run node server.mjs. The hard-coded label is for the exercise only. It must never serve as a real credential. The program contains no login endpoint and accepts no network requests.
+
+## Check more than existence
+
+The first call supplies a time before expiry. The second is exactly at the expiry boundary. A record may still exist after its useful lifetime, so every lookup must compare time as well as checking existence. Removing a key should immediately end access.
+
+For a deployed app use a mature session library, high-entropy identifiers, a secure HTTP-only cookie over HTTPS and server-side authorization on each protected operation. Use dedicated password hashing and never store readable passwords. Treat expiry and revocation as separate reasons to reject a session.

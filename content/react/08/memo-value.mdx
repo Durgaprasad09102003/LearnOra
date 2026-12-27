@@ -1,0 +1,18 @@
+## Identify the expensive part
+
+A product table can filter thousands of rows while a nearby control changes the display theme. A theme change does not alter the search results. useMemo lets React reuse the previous result of a pure calculation while its dependencies compare equal.
+
+Supply a function that returns the calculated value and a list containing every reactive input it reads. On the first render React runs the calculation. On later renders it compares dependencies using Object.is. If the query changes, the filtered list must be recalculated. An unrelated change can reuse it.
+
+## Decide whether the cache helps
+
+The list here is intentionally tiny so you can check it by hand. It lives outside App, giving it a stable identity. Recreating an array in the body and using it as a dependency would invalidate the cache on each render. For a small list a direct filter is often simpler.
+
+The cache is an optimization. React may discard it, so the calculation must be safe to repeat. Do not fetch data or write to storage inside the function. Try searching for tea and toggling the border. The result should stay the same.
+
+<details lang="te">
+<summary>తెలుగులో వివరణ</summary>
+
+అదే ఇన్‌పుట్‌తో ఖరీదైన లెక్కను మళ్లీ చేయకుండా గత ఫలితాన్ని useMemo ఉపయోగించగలదు. లెక్కలో వాడే మారే విలువలన్నీ dependencies లో ఉండాలి.
+
+</details>

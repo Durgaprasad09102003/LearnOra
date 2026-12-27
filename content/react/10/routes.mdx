@@ -1,0 +1,11 @@
+## Read an address in parts
+
+In /books/42, books identifies a collection and 42 selects a record. A route pattern such as /books/:id names the variable part. Matching produces a parameter string. That string alone cannot prove that the record exists or that the visitor can read it.
+
+This lab isolates matching from browser history. Enter paths in a text field to simulate navigation. Split separates the segments. The first segment is empty for a leading slash. The remaining array collects unexpected segments. Returning early gives a clear missing page when the shape is wrong.
+
+## Connect a real router
+
+In a local React project install react-router with npm. Wrap the application in BrowserRouter, describe matches with Routes and Route, use Link for internal destinations and read named values through useParams. Nested routes render into an Outlet inside a shared layout. Reserve programmatic navigation for events such as a successful save.
+
+Use a wildcard route for unmatched paths. A client-side redirect for a signed-out visitor only changes the interface. Each protected server operation still needs its own authorization check.

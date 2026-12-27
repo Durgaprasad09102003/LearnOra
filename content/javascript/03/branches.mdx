@@ -1,0 +1,11 @@
+## Compare before choosing a branch
+
+A condition is an expression used to decide which instructions should run. A comparison such as score greater than or equal to 50 yields true or false. An if statement takes its block when the condition is true. Each else if gets a chance only when earlier conditions failed.
+
+The example uses for of to visit each score in order. Every iteration creates a fresh score binding. A score of 90 satisfies both thresholds. Check the more specific, higher threshold first or the distinction branch becomes unreachable.
+
+## Test the boundaries
+
+Test just below, exactly on and just above a threshold. The initial program incorrectly fails a score of 50. Read the operator before changing the numbers. A strict greater-than comparison excludes equality.
+
+A switch works well for a short set of exact labels. Ranges are easier to read with ordered comparisons. For a real grade entry validate that the value is numeric and between zero and one hundred before classifying it.

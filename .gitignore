@@ -1,0 +1,17 @@
+node_modules
+.next
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+test-results
+*.log
+public/vendor/
+home*.png
+.mongo/
+.npm-cache/
+
+public/downloads/
+workshops/.runs/
+
+.learnora-downloads/

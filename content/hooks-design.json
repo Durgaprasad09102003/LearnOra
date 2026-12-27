@@ -1,0 +1,47 @@
+[
+  {
+    "course": 3,
+    "module": 8,
+    "id": "effect-event",
+    "title": "useEffectEvent · read current settings from an effect",
+    "code": "function App(){\n const [prefix,set]=React.useState(\"Lab\")\n const tick=()=>console.log(prefix)\n React.useEffect(()=>{\n  const timer=setInterval(()=>tick(),1000)\n  return ()=>clearInterval(timer)\n },[])\n return <input aria-label=\"Prefix\" value={prefix} onChange={e=>set(e.target.value)}/>\n}",
+    "task": "Make each tick print the latest prefix without restarting the timer.",
+    "hint": "Wrap the log callback in useEffectEvent.",
+    "replace": "const tick=()=>console.log(prefix)",
+    "answer": "const tick=React.useEffectEvent(()=>console.log(prefix))",
+    "question": "Which change requires recreating the interval?",
+    "choices": ["A new timer delay", "A new printed label"],
+    "correct": 0,
+    "why": "The delay controls how the timer is set up. The label only affects the work performed on a tick."
+  },
+  {
+    "course": 3,
+    "module": 8,
+    "id": "custom-hooks",
+    "title": "Custom hooks · share a reusable behavior",
+    "code": "function useCounter(initial){\n const [n,set]=React.useState(initial)\n return {n,add:()=>set(v=>v+1),reset:()=>set(initial)}\n}\nfunction App(){\n const a=useCounter(0)\n const b=useCounter(10)\n return <>\n  <button onClick={a.add}>A · {a.n}</button>\n  <button onClick={b.add}>B · {b.n}</button>\n </>\n}",
+    "task": "Add a single button that resets both counters to their own initial values.",
+    "hint": "Call both reset operations in one event handler.",
+    "replace": "</>",
+    "answer": "<button onClick={()=>{a.reset();b.reset()}}>Reset both</button>\n </>",
+    "question": "Do calls to the same custom hook automatically share state?",
+    "choices": ["Yes", "No"],
+    "correct": 1,
+    "why": "Each hook call belongs to a separate position in the component. The implementation is shared while state remains independent."
+  },
+  {
+    "course": 3,
+    "module": 8,
+    "id": "hook-order",
+    "title": "Rules of Hooks · preserve call order",
+    "code": "function App(){\n const [visible,show]=React.useState(true)\n const [text,edit]=React.useState(\"\")\n return <>\n  <button onClick={()=>show(!visible)}>Toggle</button>\n  {visible&&<input aria-label=\"Draft\" value={text} onChange={e=>edit(e.target.value)}/>}\n </>\n}",
+    "task": "Clear the draft when hiding it. Keep both useState calls unconditional.",
+    "hint": "Inside the click handler clear the value only if the input is currently visible.",
+    "replace": "()=>show(!visible)",
+    "answer": "()=>{if(visible)edit(\"\");show(!visible)}",
+    "question": "Where should the conditional input check belong?",
+    "choices": ["Around the useState call", "In the returned JSX"],
+    "correct": 1,
+    "why": "The input can appear conditionally while the parent calls the same hooks on every render."
+  }
+]

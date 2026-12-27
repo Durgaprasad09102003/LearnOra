@@ -1,0 +1,11 @@
+## Find the environment boundary
+
+In the reading-room app create .env.local beside package.json. Set SITE_LABEL=Evening Library on its own line. Restart npm run dev after editing it. Save the example at app/books/page.tsx and visit /books. Expect the configured label above the catalog.
+
+A server component can read environment variables in the Node process. Returning a value in JSX sends that value to the visitor. Keep passwords and connection strings out of rendered output. Client code can reference selected build-time settings with a NEXT_PUBLIC_ prefix. Anyone receiving the bundle can inspect those values.
+
+## Understand the fallback
+
+An unset environment variable is undefined. Nullish coalescing supplies a default label. An explicitly empty string is still a supplied value, so it can leave a blank heading. Trim surrounding whitespace before deciding whether a usable label exists.
+
+Keep .env.local out of Git and document only names and safe examples in .env.example. If a deployed label differs from the one you expect, check which environment was present during the build and whether this page was statically generated.

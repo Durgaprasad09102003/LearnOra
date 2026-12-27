@@ -1,0 +1,18 @@
+## Avoid collisions in repeated fields
+
+An HTML label can point to an input using for. In JSX the property is htmlFor. Two copies of a form component with the same hard-coded ID can make both labels point to the first field. A component needs its own identifier even when its author cannot predict how many copies the page will contain.
+
+UseId gives each mounted instance a stable ID. Call it at component level and derive related identifiers by adding a suffix. The label and field must use the same value. A help paragraph has a separate ID referenced by aria-describedby.
+
+## Try it with the keyboard
+
+Click the second label and type. Before the edit, both labels refer to one target. After the edit each label should focus its own input. Use the browser accessibility panel to inspect the accessible description.
+
+An accessibility ID connects document nodes. A list key connects changing data to an existing component identity. Generate list keys from the underlying data instead of calling useId inside a loop.
+
+<details lang="te">
+<summary>తెలుగులో వివరణ</summary>
+
+ఒకే ఫారమ్ భాగాన్ని రెండుసార్లు వాడితే ప్రతి ఇన్‌పుట్‌కు వేర్వేరు ID అవసరం. useId వాడి లేబుల్‌ను సరైన ఇన్‌పుట్‌కు కలపవచ్చు.
+
+</details>

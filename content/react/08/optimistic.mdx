@@ -1,0 +1,18 @@
+## Show a provisional result
+
+A visitor presses a vote button. The server may take a moment to confirm the new total. Optimistic UI lets the interface display a provisional change while an action is pending. The source of truth remains the confirmed total.
+
+UseOptimistic takes that base value and a pure function describing the temporary change. Inside the form action, enqueue one optimistic vote. A successful operation updates the confirmed value. If it fails, leave the base value untouched and explain the failure. At the end of the action React returns to the current base state.
+
+## Practice a rollback
+
+This example deliberately rejects every vote after two confirmed votes. Press the button three times, waiting for each action. On the third click the temporary value appears and then returns to two. Avoid treating an optimistic update as proof of a successful transaction.
+
+A real voting endpoint should enforce its own rules and return the authoritative total. Use the response to update the base state, especially if other users can contribute simultaneously.
+
+<details lang="te">
+<summary>తెలుగులో వివరణ</summary>
+
+సర్వర్ సమాధానం వచ్చేలోగా తాత్కాలిక ఫలితాన్ని చూపవచ్చు. అభ్యర్థన విఫలమైతే useOptimistic మళ్లీ ధృవీకరించిన విలువను చూపిస్తుంది.
+
+</details>

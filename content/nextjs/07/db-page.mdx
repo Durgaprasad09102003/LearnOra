@@ -1,0 +1,11 @@
+## Connect the catalog to data
+
+Run npm install mongoose inside reading-room and set MONGODB_URI in .env.local to a separate study database. For the local helper use mongodb://127.0.0.1:27018/learnora_study. In Compass create a books collection and insert a document with title Tea basics and published true. Save the example at app/books/page.tsx and restart npm run dev.
+
+The connection function from Next marks the following work as dependent on an incoming request. That keeps this example from trying to read a local database while building the site. Mongoose manages the connection pool. Reuse that connection between requests.
+
+## Limit what crosses the boundary
+
+Find returns a cursor over matching documents. Projection restricts returned fields. Limit bounds the number of results and toArray collects them. Use a stable identifier as the React key and display the title as text. Never send an entire internal document merely to display one label.
+
+Try adding an unpublished draft. The original query shows every title. Change the database filter so the draft never reaches the rendering loop. In an authenticated application include permission checks in the server query as well.

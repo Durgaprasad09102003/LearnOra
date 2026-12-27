@@ -1,0 +1,13 @@
+## Separate planning from changing the screen
+
+When React calls a component it receives a description of elements. This lightweight description is often called a virtual DOM. The real DOM contains the browser objects that hold things such as focus and the current value of an uncontrolled input. Producing another description does not require replacing every browser object.
+
+Reconciliation is the process of matching old and new children. For siblings, React uses keys and element types to recognize what can be reused. Without a key it falls back to position. The commit phase applies the required changes. A render can therefore finish without any visible DOM change.
+
+## Where Fiber fits
+
+Fiber is React's internal representation of units of work. Picture a set of linked task cards recording what is currently shown and what is being prepared. React can prioritize urgent input, pause some rendering work and abandon work before committing it. This is why sending a message or charging an order during rendering would be unsafe. Put actions caused by a click in its event handler.
+
+## Reproduce a real bug
+
+Type 7 next to Lime. Reverse the list. The name changes but 7 stays in the first box. A position is a poor identity here because the fruits move. A stable fruit ID lets React move the existing input with its label. Creating a random key on every render is worse because it asks for a new input each time.

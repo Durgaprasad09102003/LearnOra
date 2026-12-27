@@ -1,0 +1,11 @@
+## Choose a unit by its reference
+
+One rem equals the root font size. One em in a font-size declaration refers to the parent's computed font size. On a padding declaration it uses the element's own font size. A percentage width instead refers to a containing width. The unit determines which other value controls the result.
+
+The preview sets the root to 16px to make the arithmetic visible. The card text is 1.5 times that size, or 24px. The padding of one em also becomes 24px. To keep spacing tied to the root while varying card text, change padding to rem.
+
+## Let text breathe
+
+A unitless line height multiplies the current font size. A child inheriting the factor can recompute a useful line height for its own size. Avoid fixed heights for containers holding user text. In a real design leave the root at its user default unless a deliberate adjustment is necessary.
+
+Switch to the index.html tab and repeat the sentence to observe wrapping. Test a larger root and check how spacing responds.

@@ -1,0 +1,18 @@
+## Give an external source a contract
+
+Some data changes outside the component tree. A browser API, shared library or existing store may already own it. A read alone gives React a snapshot with no indication that the value has changed later.
+
+The first argument supplies a subscription function. It registers a listener and returns a way to unregister it. The second argument reads the current snapshot. When a listener fires, React checks the snapshot and updates the view if it changed. Here the snapshot is a number. Returning a fresh object on every read would imply a change even when the data is identical.
+
+## Follow the missing notification
+
+Click Add. The plain variable increases but no listener runs. Add the notification after updating the value. Multiple mounted readers should then observe the same number. Keep the subscription function stable to avoid repeating registration on each render.
+
+For a server-rendered app, also provide a server snapshot matching the initial browser state. For a small piece of local UI state, useState is simpler than building an external store.
+
+<details lang="te">
+<summary>తెలుగులో వివరణ</summary>
+
+React బయట ఉన్న డేటా మారినప్పుడు వినేవారికి తెలియజేయాలి. useSyncExternalStore తాజా విలువను చదివి అవసరమైనప్పుడు తెరను మారుస్తుంది.
+
+</details>

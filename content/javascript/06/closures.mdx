@@ -1,0 +1,11 @@
+## Trace a function that returns another function
+
+A scope determines where a name can be accessed. Lexical scope follows where a function was written. When a function keeps access to surrounding bindings after the outer call has returned, that combination is called a closure.
+
+Calling makeCounter creates a count binding and returns the inner function. Calling the returned function updates that same binding. The outer call has left the call stack, but its count is still reachable through the returned function.
+
+## Distinguish copying from creating
+
+Assigning a function to another name copies the reference to that same function. It does not call the factory again. Both names in the starter therefore share one counter. A second call to makeCounter creates another environment with a fresh count.
+
+Closures are useful for callbacks and small private state. A long-lived callback can also keep a large object reachable. Release unused event listeners when a feature is removed.

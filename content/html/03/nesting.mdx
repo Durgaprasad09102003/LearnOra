@@ -1,0 +1,11 @@
+## Think in containers
+
+A start tag opens an element. The end tag closes it. When one element appears inside another, the inner element becomes a child. Elements with the same parent are siblings. A browser uses these relationships to apply styles, find elements and communicate structure to assistive technology.
+
+An attribute supplies information in a start tag. In the example the ID uniquely identifies the paragraph, while the class can be reused. A comment documents a choice in the source. Never put confidential text in a comment because every reader receives it.
+
+## Inspect the parser's decisions
+
+Strong marks an important phrase within a paragraph. Break starts a new line without opening a second paragraph. The br element is void, so it has no closing tag and cannot contain children.
+
+A paragraph accepts phrasing content. Placing a separate section inside it can cause the parser to close the paragraph early. Inspect the Elements panel when a selector misses a child you expected. The actual tree can differ from the indentation in your editor.

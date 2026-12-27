@@ -1,0 +1,18 @@
+## Choose what a parent can do
+
+A reusable search control might include an input, a counter and a button. Its parent sometimes needs to move focus into the field after a shortcut. Handing the parent the entire node also lets it change implementation details such as the value and styles.
+
+UseImperativeHandle defines the object a parent receives through a ref. In React 19 a function component can accept ref as a prop. Inside Search, a separate private ref points to the input. The public handle contains a method that focuses that input. The parent does not need to know the markup.
+
+## Prefer data for ordinary state
+
+The dependency list tracks reactive values used to build the handle. The internal ref object has stable identity, and each method reads current when invoked. If a method depends on a changing prop, include it in the dependency list.
+
+Use a controlled value prop for text that must stay synchronized with parent state. Reserve this pattern for operations like focus, selection and scrolling that are inherently imperative.
+
+<details lang="te">
+<summary>తెలుగులో వివరణ</summary>
+
+పూర్తి ఇన్‌పుట్‌ను బయటకు ఇవ్వకుండా పేరెంట్‌కు అవసరమైన పనులను మాత్రమే useImperativeHandle ద్వారా అందించవచ్చు.
+
+</details>

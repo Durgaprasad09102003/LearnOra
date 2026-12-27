@@ -1,0 +1,11 @@
+## Keep fast content visible
+
+A page can have an immediate header and a catalog that depends on slower work. If the entire page waits before returning anything, even the heading is delayed. A Suspense boundary lets React send a fallback for a pending subtree while the surrounding interface is ready.
+
+Save this file in app/books/page.tsx. Run npm run dev and reload /books. A delay models an asynchronous database read without requiring credentials. You should first see the heading and loading text, followed by Tea basics. Prefetching or buffering can make the transition less visible.
+
+## Place the wait
+
+The asynchronous Shelf component owns the await. Awaiting its data before returning the boundary would make the fallback arrive too late. For an actual server fetch, check the response status and then decode the expected data. Keep private tokens inside the server module.
+
+An empty result is successful work and should render a separate empty state. A thrown failure should reach an error boundary or be handled explicitly. A loading message is appropriate only while work is pending.

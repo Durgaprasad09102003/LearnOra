@@ -1,0 +1,11 @@
+## Make the process portable
+
+A host can allocate a port at startup. Hard-coding a local port may leave the service listening somewhere the host cannot reach. Read the setting from the process environment. For local testing bind to the loopback interface. Configure the deployment host address according to your provider's network requirements.
+
+Use the notes-api folder and save server.mjs. Run npm pkg set scripts.start="node server.mjs" followed by npm start. Open http://127.0.0.1:4000/health. Expect a small JSON response. This is a liveness check. It proves the process can respond but does not establish database readiness.
+
+## Plan the rollout
+
+Configure a Node host with npm ci and npm start. Create a dedicated production database user and keep the database URI in the host secret settings. Configure the frontend to use the deployed API URL. Verify the allowed origin, TLS, application logs and one read and write with disposable data.
+
+Review limits on storage, connections, build time, sleep behavior and outbound traffic before choosing a plan. A free allowance can change and does not imply unrestricted usage. Record the previous release and back up the database before migrations. Close listeners and database connections during graceful shutdown.

@@ -1,0 +1,11 @@
+## Rehearse the release locally
+
+Save the file as app/books/page.tsx. From the application root stop the development server, run npm run build and then npm start. Open /books in a new tab. Inspect the output of the build and look for static and dynamic routes. A successful compile alone cannot verify the production database connection.
+
+This page displays a public release label. Set RELEASE_LABEL in the environment before building. A statically produced page can retain the value used during its build. Changing a runtime variable without rebuilding may leave the displayed label unchanged.
+
+## Select a host
+
+Use a Node-capable host for request-time rendering, private database reads and mutable route handlers. Configure the repository root, dependency installation, build command and server start command. Add the production database URI through the host's environment settings. Verify network access from that host.
+
+A static export serves prebuilt files. It cannot run a server login handler. Inspect deployment logs for missing settings or case-sensitive paths. Smoke-test a direct lesson link, a failed sign-in and a successful saved edit before switching traffic. Keep the previous working release available for rollback.

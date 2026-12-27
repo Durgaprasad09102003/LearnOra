@@ -1,0 +1,11 @@
+## Turn data into rows
+
+A search box contains a query. A list contains the available products. Store those facts and calculate the displayed rows during render. Storing the filtered rows as additional state forces you to update two things on every keystroke.
+
+Filter visits each entry and keeps it when the supplied function returns true. Map transforms each remaining entry into a list item. Neither operation changes the original array. Clearing the query restores the full list because every string includes an empty string.
+
+## Distinguish an empty result from a count
+
+Try entering zz. The screen shows an empty list with no explanation. A conditional expression can select an explanation instead. Avoid using the numeric length directly on the left of a logical AND. When the length is zero the expression returns zero, which React can display.
+
+The key belongs on the outermost element produced for each entry. Our names are unique. If two products can share a name, use their persistent IDs. A key only needs to be unique among siblings.

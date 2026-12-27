@@ -1,0 +1,18 @@
+## Represent the result of submitting a form
+
+A submit operation can take time and produce a message. UseActionState connects the operation to a result, a form action and a pending flag. The initial value appears before the first submission. Each action receives the previous result followed by the submitted data.
+
+The example simulates waiting for a save. The action reads the named field from FormData and returns a new result. The previous value contains a count of accepted submissions. Returning an object with the old count on failure keeps earlier success visible.
+
+## Understand the boundary
+
+Passing the returned action to a form supplies the action context. Disable the submit button while pending to reduce repeated requests. A real API still needs server-side input validation and appropriate protection against duplicate writes.
+
+This example only models a local submission. Refreshing the preview discards it. For persistent data send a request from the action and increment the count only after the server confirms success.
+
+<details lang="te">
+<summary>తెలుగులో వివరణ</summary>
+
+ఫారమ్ పంపినప్పుడు గత ఫలితం, కొత్తగా ఇచ్చిన వివరాలు రెండూ యాక్షన్‌కు అందుతాయి. పని పూర్తయ్యే వరకు pending ద్వారా బటన్‌ను ఆపవచ్చు.
+
+</details>

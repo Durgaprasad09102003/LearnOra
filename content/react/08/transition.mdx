@@ -1,0 +1,18 @@
+## Give two updates different priorities
+
+Imagine searching a long list while typing quickly. The text field must reflect the latest key immediately. Rebuilding the list can finish slightly later. A transition lets React distinguish that less urgent rendering work.
+
+The hook returns a pending flag and a start function. In the event handler, read the input string once. Update the controlled input normally and schedule the query change inside start. React can interrupt a pending render when a higher priority update arrives. A short calculation may finish too quickly to display a pending label.
+
+## Recognize the limits
+
+Start calls its callback immediately. It does not move arbitrary JavaScript work to another thread. A long synchronous loop in the event handler still blocks the browser. The benefit comes from allowing React to schedule rendering work differently.
+
+Keep the value controlling a text field outside a transition. If you only receive an already updated prop, useDeferredValue is another way to let a slower view lag.
+
+<details lang="te">
+<summary>తెలుగులో వివరణ</summary>
+
+టైప్ చేసిన అక్షరం వెంటనే కనిపించాలి. పెద్ద జాబితాను మార్చే పనిని useTransition తో తక్కువ ప్రాధాన్యంతో చేయవచ్చు.
+
+</details>

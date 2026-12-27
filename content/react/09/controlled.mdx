@@ -1,0 +1,11 @@
+## One owner for an input
+
+When the value prop supplies the text and onChange updates state on every edit, the control is controlled by React. Remove the handler and the browser can briefly accept a key before React restores the previous value. Initialize the value with an empty string to keep the control consistently controlled.
+
+The form handles submission so the Enter key and button share a path. The event method preventDefault stops the browser's normal navigation. Only use it when your handler actually takes over the action.
+
+## Validate what you will keep
+
+A raw length check accepts a string of spaces. Trim the ends first. Show a message beside the control in an accessible status region. Client checks give quick feedback. An API must validate its own input because a request can arrive without using this form.
+
+An uncontrolled field is useful when you need a value only at submission. Read that through FormData with the input's name. File inputs also expose selected files through the browser.

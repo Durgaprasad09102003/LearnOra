@@ -1,0 +1,11 @@
+## Predict before running
+
+A counter starts at zero. Its handler calls a setter three times. Will the result be three? The value read by the handler belongs to the render that created it. Every count plus one in this first click evaluates to one. The three requests each say to replace the value with one.
+
+React can batch several updates into one render. Think of a stack of instructions passed to a clerk. Three notes saying “write 1” have a different result from three notes saying “add 1 to the running total”.
+
+## Follow the queue
+
+A functional update receives the pending value. Starting at zero, the first function returns one, the second receives one and returns two, and the last returns three. Logging the original count inside the handler still shows zero. Wait until the next render to inspect the displayed result.
+
+The same rule helps with arrays. To append a name, pass a function returning a new array with the old entries followed by that name. Mutating the previous array changes earlier snapshots and can prevent a visible update. Keep updater functions pure because development checks may call them more than once.

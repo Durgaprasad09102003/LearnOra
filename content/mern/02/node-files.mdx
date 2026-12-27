@@ -1,0 +1,11 @@
+## Move outside the browser
+
+Node runs JavaScript in a process with access to operating system services. The V8 engine evaluates your code. Node supplies APIs for files, network sockets and timers. There is no browser document object unless you provide an environment that implements it.
+
+Create a folder with a file named notes.txt containing two lines. Save the example beside it as server.mjs. Run node server.mjs in a terminal. The .mjs extension selects ES modules and permits the top-level await used here.
+
+## Trace the waiting work
+
+ReadFile starts a read and returns a promise. Await suspends this sequence until the read settles. The event loop can continue processing unrelated callbacks. Passing utf8 asks for decoded text. Without an encoding you receive a buffer of bytes.
+
+The URL constructor resolves the file relative to the module, so starting the command from another directory does not change the intended file. A missing file rejects the promise. The catch block reports a helpful message and sets a failing exit status. For a very large file use a stream to process chunks instead of loading it all at once.

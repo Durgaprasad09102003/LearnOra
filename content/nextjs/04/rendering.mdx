@@ -1,0 +1,11 @@
+## Decide where code belongs
+
+A catalog title can be computed once and delivered as HTML. A bookmark button must respond to a click after the page arrives. In the App Router, a module marked use client becomes an entry into the client component graph. Its imported dependencies can become part of the browser bundle.
+
+Save the example at app/books/page.tsx and open /books after npm run dev. The first HTML can already contain the button. Hydration connects React behavior to that existing markup. The first browser render should describe the same result as the server. Avoid reading localStorage or generating random text during the initial render.
+
+## Reduce the boundary
+
+For a larger page move the interactive section into Bookmark.tsx and leave the page as a server component. Pass an initial Boolean or title as serializable props. Keep database access in the server module. The client directive is needed on the interactive entry module.
+
+A fixed document can be generated at build time. A page that depends on the current request needs a request-time portion. An interactive control alone does not require every part of the route to be recomputed separately for every visitor.

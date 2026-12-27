@@ -1,0 +1,18 @@
+## A value with a different job
+
+State is useful when a change should appear on screen. A ref stores a value across renders without requesting another render when you change its current property. Picture a bookmark you can move without reprinting a book.
+
+Pass a ref object to an input. React fills current with the browser node after it commits the input to the document. Before that moment the reference can be null. When the input is removed, React clears the reference. Read the node inside the click handler, when you actually need to control it.
+
+## Follow focus
+
+Click the button and type a word. The cursor should move to the field without another click. This is a reasonable imperative operation because browser focus is managed outside React. If the field can disappear, optional chaining avoids a call on null.
+
+Storing the text itself in a ref and displaying current in a paragraph is unreliable because typing does not trigger a render. Use state for a live character count. Use refs for nonvisual handles such as timeout IDs.
+
+<details lang="te">
+<summary>తెలుగులో వివరణ</summary>
+
+useRef లోని current విలువను మార్చినప్పుడు తెర మళ్లీ గీయబడదు. ఇన్‌పుట్ మీద ఫోకస్ పెట్టడానికి లేదా టైమర్ గుర్తింపును దాచుకోవడానికి ఇది ఉపయోగపడుతుంది.
+
+</details>

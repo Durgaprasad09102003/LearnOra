@@ -1,0 +1,11 @@
+## One page for many titles
+
+A shop cannot maintain one source file per book. An App Router folder named [slug] takes a single path segment and gives it a name. A slug is a short address-friendly identifier. For /books/tea the slug is tea.
+
+Start with the reading-room project. Inside app/books create a folder literally named [slug] and save page.tsx inside. Run npm run dev and open /books/tea. Expect Tea basics. The typed params value is a promise. Awaiting it supplies the object for the current request.
+
+## Distinguish shape from existence
+
+The route accepts any single segment, but the collection can be empty. Find returns undefined if there is no match. Calling notFound delegates the missing page to the nearest applicable boundary. Try /books/coffee and inspect what the user sees before adding a title.
+
+Keep identifiers separate from display text. Renaming Tea basics should not break saved links. For large collections query by an indexed identifier instead of loading every record.

@@ -1,0 +1,9 @@
+## Make a race visible
+
+Two searches can finish in reverse order. A slow response for yesterday's query should not overwrite today's result. The lab simulates the response delay with a timeout so you can reproduce the bug without a network service. Click Fast before Slow finishes. Watch which name stays visible after two seconds.
+
+## Tie the work to the query
+
+The effect starts when its query changes. Returning a function that cancels the timeout releases the old work. With fetch, create an AbortController during setup, pass its signal to fetch and abort in cleanup. Handle abort separately so a normal navigation does not show a failure banner.
+
+For a real GET, check response.ok before decoding JSON. An HTTP 404 can resolve the fetch promise successfully at the transport level. Keep loading, error, empty and matching states distinct. A successful empty array means the request worked. Display an invitation to change filters instead of a network error.

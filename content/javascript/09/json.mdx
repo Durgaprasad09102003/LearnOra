@@ -1,0 +1,11 @@
+## Separate transport from data
+
+An API is an agreed way for two programs to exchange information. A response can contain JSON, a text format for objects, arrays, strings, numbers, Booleans and null. A text response that resembles an object is still text until you parse it.
+
+The exercise uses a local sample response so it needs no remote service. JSON.parse checks syntax and returns JavaScript values. A missing quote can throw a syntax error. The catch block handles that failure. Valid JSON can still contain a string where your program expects a number.
+
+## Check the contract
+
+Number.isFinite accepts only finite numbers. Use it before adding quantities so a string cannot turn addition into concatenation. Keep in mind that browser storage also stores strings. JSON.stringify converts structured data to text before storage and JSON.parse restores the values.
+
+In a real application, check response.ok before reading response.json and handle malformed or missing data separately. This sandbox intentionally isolates its origin, so browser storage may be unavailable inside the preview.

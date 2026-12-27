@@ -1,0 +1,11 @@
+## Keep the first request on one origin
+
+An origin combines the protocol, host and port. Two servers on different ports are different origins even on the same computer. Start by serving the interface and the data from one Express application. This removes cross-origin configuration from the first debugging session.
+
+Use the notes-api folder with Express installed. Save the program as server.mjs, run node server.mjs and open http://127.0.0.1:4000. Expect Loading briefly and then Tea. The browser sends a second request to /api/items. View both requests in the Network panel.
+
+## Trace the states
+
+The response object has a status. Check ok before parsing the body. A successful empty array is a valid outcome. A rejected connection or invalid response should display a different message. Assigning textContent keeps the received label as text.
+
+In a React interface keep the loading, data and error values in state and initiate the request in the appropriate data-loading layer. If a separate development server needs access, configure the API to permit the specific frontend origin. CORS controls browser access and does not replace authorization.

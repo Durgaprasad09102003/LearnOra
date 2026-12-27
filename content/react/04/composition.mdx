@@ -1,0 +1,11 @@
+## Separate layout from meaning
+
+A recipe and a receipt might both need the same border, heading and padding. If you copy the decoration into each screen, changing the design later means finding every copy. A panel can own the shared layout and leave an opening for whatever goes inside.
+
+React passes nested content through a prop named children. Think of a picture frame. The frame can surround a photograph, a drawing or even another frame. The panel renders that value in the position chosen by the author.
+
+## Trace the component tree
+
+App returns a Panel description. React calls Panel with a title string and a paragraph as children. Panel returns a section containing the title and paragraph. The DOM has section, h2 and p nodes. The Panel name is a JavaScript abstraction and adds no extra tag.
+
+Keep components declared at module level. Declaring Panel inside App creates a new function identity on each render and can reset state below it. In a separate file use export default function Panel and import Panel from the file path. For a named export use matching braces on import. Older class components place this output in a render method and access inputs through this.props.

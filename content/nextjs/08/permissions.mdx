@@ -1,0 +1,11 @@
+## Ask two different questions
+
+Authentication establishes who is making a request. Authorization decides whether that identity can perform the requested action. A signed-in reader can still lack permission to publish a book. A button hidden in the browser cannot enforce this rule.
+
+This example models the authorization decision with fixed test identities. It does not authenticate real visitors. Save it in app/books/page.tsx and open /books in the reading-room app. Run npm run dev first. The expected sequence is 401, 403 and 200.
+
+## Trace each decision
+
+A missing identity means the operation needs authentication. A known reader lacks the editor role. The editor is allowed to proceed. In a real route handler resolve the current user on the server from a validated session and repeat the permission check on every mutation. Never trust a role supplied by a form.
+
+An owner-only edit adds another comparison. The resource must belong to the actor unless an explicit elevated permission applies. Keep that condition near the data operation rather than relying on an earlier navigation check.

@@ -1,0 +1,11 @@
+## Use behavior that the browser already knows
+
+A collapsed answer hides detail until a reader requests it. An ordinary clickable div needs extra handling for focus, keyboard activation and state reporting. The native details element already manages those interactions. Summary provides the always-visible label.
+
+The open attribute is Boolean. Its presence expands the content. Writing open equal to false as text still leaves the attribute present. Remove it entirely to start collapsed. An optional data attribute can identify a question to analytics without changing the control's behavior.
+
+## Test without a pointer
+
+Press Tab until you reach the summary. Press Enter or Space twice and observe the answer expand and collapse. Keep the keyboard focus indicator visible. Extra ARIA attributes that duplicate built-in behavior can get out of sync and confuse users.
+
+When you need a genuinely custom disclosure, use a real button controlling a separate region. Synchronize its expanded state with the visibility of the region.

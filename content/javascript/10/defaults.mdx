@@ -1,0 +1,11 @@
+## Decide which values count as missing
+
+An order can have a shipping object containing a fee. Trying to read fee from an absent object normally throws. Optional chaining stops when the value before the operator is null or undefined and produces undefined for that branch.
+
+A fallback based on logical OR triggers for every falsy value. That includes zero, false and an empty string. For a free shipment zero is meaningful. Nullish coalescing uses the fallback only for null and undefined.
+
+## Trace the difference
+
+The first item has an explicit zero fee. The second has no shipping object. The third has a fee of 12. The starter produces 50, 50 and 12. Replace the fallback operator so the first value stays zero.
+
+Do not hide every missing field behind optional access. If a required identifier is absent, report that contract error where the data enters the application instead of silently inventing one.

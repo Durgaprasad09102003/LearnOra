@@ -1,0 +1,11 @@
+## Choose an observable result
+
+A test has a starting condition, an action and an expectation. A reusable price function is a good first unit because you can supply ordinary numbers and compare its return value. The example includes a normal order and a discount larger than the total.
+
+The test table contains inputs followed by expected output. Each row calls the function independently. An expected result must be chosen from the business rule. Computing it by calling the same function again would hide every bug.
+
+## Move up to the interface
+
+For a component integration test in a local Vite project, install Vitest, jsdom, React Testing Library and user-event as development dependencies. Use the jsdom environment. Render the checkout, locate the button by role and accessible name, await a user click and check the resulting text. Prefer that over inspecting the setter.
+
+A browser test such as Playwright can also check navigation and persistence. Keep at least one full path through the app, while putting most input combinations into fast unit tests. When a test fails, reproduce the smallest failing input before changing the function.

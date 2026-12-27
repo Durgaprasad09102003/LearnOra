@@ -1,0 +1,11 @@
+## Identify the containing block
+
+Normal flow places blocks in document order. Relative positioning keeps an element in that flow and makes it a reference for absolutely positioned descendants. An absolute box is removed from normal flow. In this example it looks outward for a positioned ancestor.
+
+The after pseudo-element generates a small label after the card's content. It is decorative. Keep essential labels in actual HTML so the information is available without styling. In the starter the badge is positioned against the initial containing block, near the preview's top right.
+
+## Diagnose overlap
+
+Set the card to relative and the same inset values refer to its padding edge. The badge still consumes no layout space, so reserve space with padding. A high z-index cannot repair a wrong containing block. It affects painting order within stacking contexts.
+
+Use sticky positioning when an item should scroll normally until reaching an inset, and fixed for a control that should stay relative to the viewport in ordinary page layouts.

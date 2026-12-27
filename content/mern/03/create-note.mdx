@@ -1,0 +1,15 @@
+## Move data across a boundary
+
+A GET reads a resource. A POST can ask a collection to create one. A request body arrives as bytes. Express JSON middleware parses matching content into a JavaScript value. Parsing confirms JSON syntax but says nothing about the shape of a note.
+
+Use the notes-api folder from the first lesson. Save as server.mjs, run node server.mjs and open a second PowerShell window.
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:4000/api/notes -Method Post -ContentType application/json -Body '{"title":"Read"}'
+```
+
+## Check the result
+
+The optional access handles a missing body. A type guard prevents calls to trim on a number. Return stops processing a bad request. Without it the function could try to send a second response. A valid request creates a note with a generated identifier and returns 201.
+
+Submit a number instead of text and expect 400. Try three spaces. The current type check accepts that value. Improve the business rule before storing it. The array lives only in this demonstration process.

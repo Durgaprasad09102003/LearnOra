@@ -1,0 +1,11 @@
+## Distinguish identity from submission
+
+A form groups controls for submission. An input ID allows a label to point at it. A name provides the key sent alongside its value. A field can look correct on screen yet be absent from submitted data if its name is missing.
+
+A search form commonly uses GET, which encodes its fields in the URL. POST normally puts submitted data in a request body. Never use real passwords in this playground. The example stops navigation and prints the same name-value pairs locally.
+
+## Trace the handler
+
+Required asks the browser to check for a value. Click the label to focus the input. Type Tea and click Inspect. The handler prevents navigation, builds a FormData object from the form and converts its entries for printing. At first the object is empty.
+
+Disabled controls and unchecked checkboxes are also omitted. A server receiving an actual request must validate the submitted data again.

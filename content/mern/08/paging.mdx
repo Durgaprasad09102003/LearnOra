@@ -1,0 +1,11 @@
+## Let the client ask for a slice
+
+Returning an entire collection can waste memory and bandwidth. A page number and page size specify a window. With page numbers beginning at one and array offsets beginning at zero, subtract one from the page number before multiplying by size.
+
+Run the example as server.mjs in notes-api with node server.mjs. Open http://127.0.0.1:4000/items?page=2 and expect C and D. Page three contains only E. Page four is empty. A page of zero should produce HTTP 400.
+
+## Keep ordering stable
+
+The example array has a fixed order. In a database add an explicit sort including a unique field when ties are possible. Offset pagination is easy to understand but concurrent inserts before a window can shift records between requests. For a large changing feed consider cursor pagination using a stable sort key.
+
+Query parameters arrive as text. Converting to a number before validation can produce NaN or a fraction. Number.isSafeInteger rejects both. If customers choose the page size too, cap it server-side.

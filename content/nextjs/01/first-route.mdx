@@ -1,0 +1,19 @@
+## A URL becomes a component
+
+A browser needs a document even when the interface is built with React. Next.js supplies a router, build tools and a server that can prepare the initial response. In the App Router, folders describe URL segments. A page file supplies the UI for that path. A layout can surround several pages with shared navigation.
+
+Create a new project in an empty working directory with Node and npm installed. Use the recommended defaults with the App Router. If you chose a src directory, put app under src.
+
+```sh
+npx create-next-app@latest reading-room
+cd reading-room
+npm run dev
+```
+
+## Trace the first request
+
+Save the downloaded file at app/books/page.tsx and visit http://localhost:3000/books. The framework matches the books segment and uses the default export. The root layout supplies html and body. This component can run on the server because it needs no browser events or local state. The response contains a heading and a link.
+
+The browser can follow the ordinary anchor to the home page. For repeated internal navigation use Link from next/link to let Next coordinate transitions. If the path returns 404 check the filename, the active app directory and the development server port.
+
+Run npm run build and npm start from the project directory after stopping the dev server. Test the same path directly in a new tab.

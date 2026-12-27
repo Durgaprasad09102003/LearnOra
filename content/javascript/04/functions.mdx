@@ -1,0 +1,11 @@
+## Separate a recipe from a result
+
+A function declaration names a reusable set of instructions. Parameters are placeholders written in the definition. Arguments are actual values supplied when calling it. Each call creates a new set of local bindings. The calling code receives whatever follows return.
+
+Imagine a shop receiving a subtotal and calculating a delivery charge. Logging the charge shows it to a developer but gives the caller no usable number. A function reaching its end without a return supplies undefined. Adding that to a number produces NaN, a special numeric value indicating an invalid calculation.
+
+## Divide responsibilities
+
+Keep the rule in a function that depends only on its inputs. That makes it easy to test without a page or a shopping cart. The default argument is used when the caller omits the threshold or passes undefined. Return ends the current call early and the next statement in the caller continues.
+
+Try 99, 100 and 101. A basket at the threshold qualifies for free shipping.

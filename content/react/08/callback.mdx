@@ -1,0 +1,18 @@
+## Recognize a changing prop
+
+Each evaluation of an arrow expression produces a function object. Two functions can have identical source and still be distinct objects. A child wrapped in React.memo compares props by identity. A fresh callback can cause the child to run again when the parent changes an unrelated draft.
+
+UseCallback returns a function reference. While its dependencies stay equal, React can return the previous reference. Unlike useMemo it does not call your function to compute a result. In the example the child receives one function and the parent displays the current counter.
+
+## Test the boundary
+
+Type in the input and watch the console. With the ordinary handler the button can render again on every key. Stabilize the handler and try again. The functional state update reads the pending number, so the handler only needs the stable setter.
+
+A handler reading a changing value such as a product ID needs that value in its dependency list. Omitting it can make the handler work with an earlier selection. Avoid wrapping every local function without evidence that identity matters.
+
+<details lang="te">
+<summary>తెలుగులో వివరణ</summary>
+
+useCallback ఒక ఫంక్షన్‌ను వెంటనే నడపదు. దాని మీద ఆధారపడే విలువలు మారనప్పుడు పాత ఫంక్షన్ రిఫరెన్స్‌ను తిరిగి ఇవ్వగలదు.
+
+</details>

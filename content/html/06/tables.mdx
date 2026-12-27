@@ -1,0 +1,9 @@
+## Keep row and column labels connected
+
+A timetable is a grid in which each value has two coordinates. Monday at nine has a different meaning from Tuesday at nine. A table preserves those relationships when a reader moves between individual cells.
+
+Caption supplies a name for the whole table. A tr creates a row. Header cells use th and ordinary data cells use td. Scope tells a reader whether the header applies down the column or across the row. Group header rows in thead and ordinary rows in tbody.
+
+## Count the slots
+
+The first row below defines three columns. Each day therefore needs a row heading plus two values. A cell with colspan equal to two occupies both time slots. Adding another value after that cell would create an unexpected fourth column. Use tables for related data and CSS Grid for purely visual layouts.

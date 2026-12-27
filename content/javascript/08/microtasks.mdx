@@ -1,0 +1,11 @@
+## Follow one turn of execution
+
+The current JavaScript task runs its synchronous instructions to completion. A timer with zero delay asks the host to schedule a later task. It does not interrupt the current function. A callback on an already resolved promise goes to the microtask queue.
+
+When the current task finishes, the browser drains queued microtasks before selecting another task. This is why the promise message can arrive before the timer even when the timer was registered first. A stream of endlessly queued microtasks can delay painting and input.
+
+## Use a continuation deliberately
+
+Await pauses just the surrounding async function until the awaited value settles. Even an already fulfilled promise resumes through a microtask. Ordinary statements after scheduling still execute first. When one asynchronous result depends on another, express the dependency through await or chaining instead of guessing a delay.
+
+Predict the four lines before pressing Run. The expected order is start, end, promise, timer.

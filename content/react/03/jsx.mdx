@@ -1,0 +1,13 @@
+## A value that describes a screen
+
+JSX is a syntax extension. A build tool translates the markup into JavaScript calls that create element descriptions. For example, a heading with a text child becomes a description with the type h1 and that text as its child. Your browser never needs to parse JSX in a normal production build.
+
+Tags beginning with lowercase letters describe host elements. Capitalized names refer to components. Close every tag, including an image. Wrap adjacent siblings in a parent or an empty fragment so the function returns a single expression. A fragment adds no container to the DOM.
+
+## Move between markup and data
+
+Quoted attributes pass literal strings. Braces evaluate expressions. Writing price inside quotes displays the word price. A JavaScript if statement cannot go inside expression braces. Compute a value first or use a conditional expression. The double braces around style are an expression containing an object. Object keys use camel case, such as backgroundColor.
+
+React renders ordinary string children as text. Try replacing the name with a string containing angle brackets. It should display literally. Avoid inserting untrusted strings as raw HTML. Use className for CSS classes and htmlFor when connecting a label to its control.
+
+The initial price is 40 and the quantity is two. A displayed amount of 80 should become 120 after changing the quantity to three.

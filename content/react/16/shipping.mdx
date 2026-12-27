@@ -1,0 +1,11 @@
+## Understand the build artifact
+
+A development server transforms files as you edit them. A production build writes optimized HTML, scripts and styles that a static server can deliver. From the Vite project folder run npm run build and inspect dist. Run npm run preview, open its printed address and reload a deep link.
+
+For a Git deployment, commit the source and lockfile, connect the repository to a host and configure npm ci, npm run build and the dist output directory. For a static single-page app configure a fallback to index.html for client routes. Leave asset paths and API routes outside that fallback. A deployment under a repository path also needs a matching asset base.
+
+## Diagnose a blank page
+
+Open the Network panel. A missing script indicates a path or upload problem. An HTML response where JavaScript was expected often reveals a fallback catching a missing asset. Check filename capitalization on case-sensitive servers.
+
+Client configuration is visible to users. Vite replaces exposed environment values during the build. Rebuild when changing them and keep private credentials on a backend. The lab models a public base path so you can inspect the generated URL without deploying anything.

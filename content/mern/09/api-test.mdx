@@ -1,0 +1,11 @@
+## Test the contract at the wire
+
+Calling a helper function cannot tell you whether the route is registered, the status is correct or JSON is serialized. This test starts a real local listener, sends a request and checks the response as a client would.
+
+In notes-api install Express if necessary. Save the code as server.mjs and run node --test server.mjs. Expect one passing test. Port zero asks the operating system for an unused port. Waiting for listening avoids sending the request before the server is ready.
+
+## Make failures informative
+
+Assert the status before decoding JSON. If the path is wrong, an HTML error body could otherwise produce an unrelated JSON parsing error. Deep equality compares the object contents. The cleanup callback releases the listener after the test.
+
+Change the path to /missing for a second test. Expect 404 and skip JSON decoding for the default Express missing route. Tests that need data should use an isolated test database with known records and separate cleanup.

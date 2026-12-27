@@ -1,0 +1,11 @@
+## Follow a link
+
+On a multi-page site, opening an ordinary link typically requests a new HTML document. The browser manages history, title, loading and document focus. Imagine leaving one classroom for another. Each has its own board. A new page normally starts with new in-memory variables.
+
+A single-page application can keep the document open and replace just a region. A router matches the current address to a view. The browser history API can record an address without requesting a new document. A router also listens for Back and Forward and restores the corresponding view. React alone does not provide those routing rules.
+
+## Test what survives
+
+In this example the input belongs to the outer component. A click changes only the selected panel. Type a name, open Help and return. The name survives because the input stayed at the same position. Refresh the preview and the name disappears. The example uses tabs rather than a full router, so pressing Back does not reverse a tab change.
+
+For a public article, use a link with an address that can be copied or opened in another tab. For a temporary local panel, a button is reasonable. A router also needs a direct-load strategy. If a server cannot serve a deep link, a refresh can return 404 even when clicking through the app worked.

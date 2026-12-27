@@ -1,0 +1,18 @@
+## Extract a repeated rule
+
+Two counters may need the same increment and reset operations while keeping separate values. Copying the logic makes future changes easy to miss. A custom hook is an ordinary function named with a use prefix followed by a capital letter that calls hooks internally.
+
+Each call below has its own state. The hook packages the number and two operations into an object. App calls the hook twice with different initial values. The shared function describes a recipe, while each call keeps a separate result.
+
+## Keep the contract small
+
+The caller does not need to know whether the hook uses a reducer or a state setter. It only uses the public methods. If two components need a single synchronized counter, move the state to a shared parent or external store. Calling the same hook twice will not connect them.
+
+Call hooks in a stable order. Moving the second call inside a condition would change the hook sequence between renders. Render the second control conditionally after both calls instead.
+
+<details lang="te">
+<summary>తెలుగులో వివరణ</summary>
+
+ఒకే కస్టమ్ హుక్‌ను రెండుసార్లు పిలిచినా రెండు వేర్వేరు స్థితులు ఉంటాయి. పంచుకునేది పని చేసే విధానం మాత్రమే.
+
+</details>

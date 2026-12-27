@@ -1,0 +1,18 @@
+## Match the right memory to each call
+
+Imagine a row of labeled boxes whose labels are their positions. React keeps hook state associated with each mounted component and the order its hooks are called. A changing condition that skips the first box can make later calls point to the wrong memory. React can report that a render used more or fewer hooks than expected.
+
+For useState, useEffect and the other ordinary hooks in this course, call them at the top of a component or custom hook, before early returns. Do not call them in loop bodies, ordinary event handlers or nested callbacks. Lint checks help catch these mistakes before running the page.
+
+## Keep the condition in the UI
+
+The example stores a draft even when its control is hidden. Type a word, hide the input and show it again. The value returns because the component holding state stayed mounted and called both hooks in the same order.
+
+If hiding should discard the draft, clear the state in the event handler or give a separate child ownership of that state and unmount it. Those choices express different product behavior.
+
+<details lang="te">
+<summary>తెలుగులో వివరణ</summary>
+
+ప్రతి రెండర్‌లో హుక్స్‌ను ఒకే క్రమంలో పిలవాలి. అవసరమైతే ఇన్‌పుట్‌ను మాత్రమే దాచండి. useState ను షరతు లోపల పెట్టవద్దు.
+
+</details>

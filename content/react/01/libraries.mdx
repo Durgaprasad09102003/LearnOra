@@ -1,0 +1,15 @@
+## Start with the cost of change
+
+Picture a news site that sends a complete article from its server. A tiny script toggles a bookmark. One handler and one class change may solve the entire problem. Now add a reading list, a count in the header and an offline view. Every bookmark can change three places. The number of relationships, more than page size, makes this difficult.
+
+React grew out of work on changing interfaces at Facebook and was released publicly in 2013. Its central idea is to describe what the user should see for a given set of data. You can adopt this library in one region of an existing page. You decide how that region receives data.
+
+## Compare the decisions
+
+With plain JavaScript, you can write a render function and call it after each edit. You also decide how to preserve selection and focus when replacing nodes. React compares descriptions for you. Vue offers reactive data and templates. Angular includes application structure, dependency injection and routing conventions. Each can express the same bookmark rule. Choose based on the existing code, the team and how many decisions you want a framework to make.
+
+## Read the label
+
+The example uses one Boolean, a value that is either true or false. The question mark selects the first label when true and the second when false. The exclamation mark reverses the previous value. Both the text and the accessibility state come from one source.
+
+Expect Save on the first render and Saved after one click. Inspect the button in developer tools. A screen reader can use the pressed state even when a color change is invisible. Avoid updating a separate label in the click handler because it can drift out of sync.

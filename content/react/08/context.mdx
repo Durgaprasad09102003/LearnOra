@@ -1,0 +1,18 @@
+## Find the nearest provider
+
+A reading app can have many nested chapters. Passing a text size through every intermediate layout makes components aware of a choice they never use. Context lets a component subscribe to the nearest value above it in the React tree. Think of a classroom notice board. A notice on a nearer board replaces the building-wide default for that room.
+
+Create the context once outside the components. Its argument is the fallback for a reader with no matching provider. In the example the fallback is 16. App supplies 22 to a subtree. Line reads the current value during rendering. React can schedule a fresh render of subscribers when the supplied value changes.
+
+## Choose what to share
+
+Try rendering Line before the provider. It reads 16. Move it under the provider and it reads 22. A provider returned by the same component calling useContext cannot affect that call because the provider must already be above the caller.
+
+Keep rapidly changing form drafts local when only one input uses them. A new object passed as a context value changes identity on every parent render. If profiling shows too much work, separate unrelated contexts or stabilize the value.
+
+<details lang="te">
+<summary>తెలుగులో వివరణ</summary>
+
+ప్రతి భాగానికి విడిగా పంపకుండా ఒక విలువను పంచుకోవడానికి Context ఉపయోగపడుతుంది. దగ్గరలో ఉన్న Provider విలువను useContext చదువుతుంది. Provider లేకపోతే మొదట ఇచ్చిన విలువ వస్తుంది.
+
+</details>

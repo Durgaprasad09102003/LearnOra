@@ -1,0 +1,18 @@
+## Consume a value at two speeds
+
+A parent can supply a search term without exposing the function that updates it. A child that renders many matching rows can ask React for a deferred version of that term. React can first keep showing the previous results, then attempt a background render with the newer value.
+
+In the example the input displays the current query. Results receives the slower copy. Because Results is memoized, it can skip work while its prop is unchanged. Comparing the two strings tells us when the visible list is stale.
+
+## Distinguish scheduling from waiting
+
+There is no fixed time interval. A fast machine may catch up immediately. Debouncing instead waits for a quiet period before starting an operation. Deferring a rendered value does not by itself limit network requests. Use explicit request strategies when your concern is network traffic.
+
+Prefer primitives or a stable object for the deferred value. Creating a fresh object on every render can keep triggering work even when the logical query is the same.
+
+<details lang="te">
+<summary>తెలుగులో వివరణ</summary>
+
+ఇన్‌పుట్‌లో తాజా విలువను చూపిస్తూ, ఫలితాల జాబితాలో కొంతసేపు పాత విలువను వాడటానికి useDeferredValue సహాయపడుతుంది.
+
+</details>

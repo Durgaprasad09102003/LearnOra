@@ -1,0 +1,11 @@
+## Capture a failure before fixing it
+
+A regression is a previously working behavior that breaks after a change. Write a small example that fails for a known reason before applying the fix. The test below compares actual results with values specified by the shipping rule. An order worth 100 or more ships free.
+
+The comparison uses strict equality so a numeric zero cannot accidentally pass as the string zero. The boundary case at 100 is the one most likely to catch confusion between greater than and greater than or equal.
+
+## Run from a terminal
+
+Install Node.js, save the file as shipping.js and run node shipping.js. The same code runs in the browser console because it uses ordinary language features. For a team project, include an automated test command in package.json, commit the test with Git and run it for every proposed change.
+
+To investigate a mismatch, put a breakpoint on the comparison in developer tools. Inspect the argument and the branch taken. Changing the expected value just to make the output green loses the protection of the test.

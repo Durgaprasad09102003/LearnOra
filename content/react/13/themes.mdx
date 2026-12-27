@@ -1,0 +1,11 @@
+## Share a palette
+
+A theme is a group of related design choices. Store a single preference and derive text and surface colors from it. Switching only the background can turn dark text invisible. Check both states and preserve a visible focus ring.
+
+The style prop accepts an object. The outer braces enter JavaScript and the inner pair creates the object. Numeric padding becomes pixels. A color remains a string. The spread operation copies each selected theme property into the style object.
+
+For static styles use a stylesheet. CSS Modules generate scoped class names to avoid collisions. A utility stylesheet can describe layout directly in className. CSS custom properties let children inherit theme values without passing color props through every level.
+
+## Check the interaction
+
+The button uses native keyboard activation. A stable label with aria-pressed describes a toggle state. Tab to it, press Space, and confirm the surface and text both change.

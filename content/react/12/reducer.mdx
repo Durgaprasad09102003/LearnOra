@@ -1,0 +1,11 @@
+## Turn actions into state
+
+A shopping cart receives commands from many controls. Putting all the rules in one function makes it easier to see whether any command can take the quantity below zero. A reducer takes the current state and an action and returns the next state. An action is a description of what happened.
+
+UseReducer returns the current state and dispatch. Dispatch queues an action. React can then call the reducer to calculate the next value. Keep it deterministic. Reading the time or making an HTTP request inside it makes the same input unpredictable.
+
+## Choose a home for the state
+
+Start with local state if only one control needs it. Lift it into the nearest shared parent when siblings need the same value. Context can distribute that value through deep trees. Larger stores add selectors and debugging tools at the cost of more conventions.
+
+The initial example allows a negative quantity. Drive it down twice before fixing it. The reducer is a plain function, so you can also test the boundary by calling it directly.

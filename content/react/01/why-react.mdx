@@ -1,0 +1,61 @@
+## The problem behind a booking button
+
+Imagine selling ten seats in a workshop. After a click, a button shows how many seats are booked, a label shows how many remain, and the button must stop accepting clicks at ten. Those are three visible consequences of one fact. In this lesson you will identify that fact and describe a screen from it.
+
+A browser represents a page as a tree of objects called the Document Object Model, or DOM. JavaScript can find an object and change it directly. Start by reading this plain browser example.
+
+```html
+<button id="book">Booked: 0</button>
+<span id="left">10 left</span>
+<script>
+  const button = document.querySelector("#book");
+  const label = document.querySelector("#left");
+  let booked = 0;
+  button.addEventListener("click", () => {
+    booked += 1;
+    button.textContent = "Booked: " + booked;
+    label.textContent = (10 - booked) + " left";
+    button.disabled = booked >= 10;
+  });
+</script>
+```
+
+The two selectors find elements by their IDs. The listener registers a function to run later when a click happens. It changes the number and then updates three properties. This is imperative programming. You specify the steps that change the page.
+
+Now add a cancellation button. If its handler changes the labels but forgets to enable booking again, a customer can see one free seat and still be unable to book. One solution is a shared function that writes all three properties after each change. For a tiny page that can be enough.
+
+## Describe the screen for any count
+
+React is a JavaScript library for describing user interfaces. You can use it for just one part of a page. A library supplies operations you can choose to use. A framework such as Next.js also supplies conventions for organizing pages and handling requests.
+
+Think of an airport departures board. The data says a flight is delayed. Each display describes how a delayed flight should look. A staff member updates the record once instead of visiting every screen.
+
+```jsx
+function App() {
+  const [count, setCount] = React.useState(0);
+  return (
+    <button
+      disabled={count >= 10}
+      onClick={() => setCount(c => c + 1)}
+    >
+      Booked: {count}
+    </button>
+  );
+}
+```
+
+App is a component, a function that describes a piece of the screen. The HTML-like shorthand is JSX. The playground translates it to JavaScript for you. Braces switch from markup to an expression, a calculation that produces a value.
+
+The call to useState asks React to remember a value, starting at zero. The first name receives this render's value. The second receives a function that requests an update. The square brackets unpack the pair.
+
+The arrow after onClick defines a function for later. Inside it, the shorter function receives the previous count and returns one more. Writing `onClick={setCount(1)}` calls the setter while describing the page and can cause repeated renders. Pass a function instead.
+
+## Trace the tenth click
+
+At nine, the comparison is false. A click queues an update. React calls App again with ten, compares the new description with the previous one, then applies the changed text and disabled property to the DOM. Calculating the description is rendering. Applying changes is committing. The button can stay the same DOM object throughout.
+
+This is declarative programming. You describe the desired result for a given count. React handles updating the browser. For a static recipe, ordinary HTML avoids loading the library. For real ticket sales, a server must also check availability across customers.
+
+**Interview check.** Why avoid storing a second count for remaining seats? Ten minus bookings always gives the answer. Storing both creates two records that could disagree after a cancellation.
+
+Run the example and check the first click, the tenth and an attempted eleventh. After your edit, booked and remaining should always add up to ten.

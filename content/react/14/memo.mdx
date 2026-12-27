@@ -1,0 +1,11 @@
+## Observe a repeated render
+
+Typing a draft calls the parent again. A child with the same inputs can also be called again. This is normal and usually cheap. The example logs a line so you can observe child calls without changing the displayed result. Remove diagnostic logs in production.
+
+React.memo wraps a component and can skip a parent-driven render when its props compare equal. React normally compares each prop with Object.is. Two fresh arrays with identical entries are different references. A stable primitive such as the title here makes comparison straightforward.
+
+## Choose the right optimization
+
+Wrap the component and type again. The draft should still update, but the unchanged child can skip work. A memoized child can still render when its own state or consumed context changes. Never rely on skipping for correctness. Use a profiler to see whether the saving justifies the extra comparison.
+
+For expensive calculated values useMemo can cache a result. For a callback passed to a memoized child useCallback can preserve its identity. Both need complete dependencies to avoid stale data.

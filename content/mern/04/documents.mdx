@@ -1,0 +1,11 @@
+## Start with what a reader needs
+
+A relational database commonly stores rows in tables and connects records with keys. MongoDB organizes BSON documents in collections. A document can include nested objects or arrays. BSON can also represent values such as dates and object identifiers.
+
+An order often embeds its purchased lines because they are read together and the historic prices must stay fixed. A customer profile may instead be referenced by ID because many orders share it and its current address may change. Avoid unbounded arrays in one frequently edited document.
+
+## Examine a small collection
+
+In a separate folder run npm init -y and npm install mongoose. Put MONGODB_URI=mongodb://127.0.0.1:27018/learnora_study in .env using the D drive service. Save server.mjs and run node --env-file=.env server.mjs.
+
+UpdateOne locates a matching order by number. Set replaces the specified fields. Upsert creates a matching document on the first run. The dotted field query matches an embedded item. Inspect the orders collection in Compass. Querying a nested field repeatedly over a large collection may justify an index. Check the query plan before adding one because every index also costs space and write work.

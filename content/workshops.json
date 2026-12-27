@@ -1,0 +1,587 @@
+[
+  {
+    "id": "students",
+    "title": "Student management system",
+    "course": 5,
+    "kind": "records",
+    "brief": "Manage a private student register and find learners by course or enrollment state.",
+    "tests": "Enroll two learners, pause one, search for Paused and confirm only the paused student appears.",
+    "major": false,
+    "hours": 2,
+    "noun": "student",
+    "fields": [
+      {
+        "key": "field0",
+        "label": "Name",
+        "type": "text"
+      },
+      {
+        "key": "field1",
+        "label": "Email",
+        "type": "email"
+      },
+      {
+        "key": "field2",
+        "label": "Course",
+        "type": "text"
+      },
+      {
+        "key": "field3",
+        "label": "Enrollment",
+        "options": [
+          "Active",
+          "Graduated",
+          "Paused"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "employees",
+    "title": "Employee management system",
+    "course": 5,
+    "kind": "records",
+    "brief": "Track team assignments and starting dates in a searchable employee directory.",
+    "tests": "Move an employee from Sales to Support. Confirm that a search for Sales excludes the transferred record.",
+    "major": false,
+    "hours": 2,
+    "noun": "employee",
+    "fields": [
+      {
+        "key": "field0",
+        "label": "Name",
+        "type": "text"
+      },
+      {
+        "key": "field1",
+        "label": "Department",
+        "type": "text"
+      },
+      {
+        "key": "field2",
+        "label": "Role",
+        "type": "text"
+      },
+      {
+        "key": "field3",
+        "label": "Start date",
+        "type": "date"
+      },
+      {
+        "key": "field4",
+        "label": "Work email",
+        "type": "email"
+      }
+    ]
+  },
+  {
+    "id": "notes-api",
+    "title": "Notes application",
+    "course": 5,
+    "kind": "records",
+    "brief": "Keep private notes organized by notebook with searchable text and update history through the latest edit time.",
+    "tests": "Save a paragraph, reload and search by a word in the middle. Sign in with a different account and verify it is absent.",
+    "major": false,
+    "hours": 2,
+    "noun": "note",
+    "fields": [
+      {
+        "key": "field0",
+        "label": "Title",
+        "type": "text"
+      },
+      {
+        "key": "field1",
+        "label": "Notebook",
+        "type": "text"
+      },
+      {
+        "key": "field2",
+        "label": "Contents",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "id": "tasks",
+    "title": "Task manager",
+    "course": 5,
+    "kind": "records",
+    "brief": "Plan deadlines and move tasks from planned to active to complete.",
+    "tests": "Add two tasks. Finish one, reload and filter by Done. The completed task should remain.",
+    "major": false,
+    "hours": 2,
+    "noun": "task",
+    "fields": [
+      {
+        "key": "field0",
+        "label": "Task",
+        "type": "text"
+      },
+      {
+        "key": "field1",
+        "label": "Deadline",
+        "type": "date"
+      },
+      {
+        "key": "field2",
+        "label": "Priority",
+        "options": [
+          "High",
+          "Normal",
+          "Low"
+        ]
+      },
+      {
+        "key": "field3",
+        "label": "State",
+        "options": [
+          "Planned",
+          "Doing",
+          "Done"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "posts",
+    "title": "Blog application",
+    "course": 5,
+    "kind": "blog",
+    "brief": "Write and edit articles, manage private drafts and publish to other registered readers.",
+    "tests": "Create a private draft as A. Sign in as B and confirm it is absent. Publish as A, then check that B can read but cannot edit the post.",
+    "major": false,
+    "hours": 2
+  },
+  {
+    "id": "ledger",
+    "title": "Expense tracker",
+    "course": 5,
+    "kind": "records",
+    "brief": "Record expenses in rupees and calculate filtered totals using integer minor units.",
+    "tests": "Add 20.10 and 10.20 in different categories. Check the combined 30.30 and each filtered total.",
+    "major": false,
+    "hours": 2,
+    "noun": "expense",
+    "fields": [
+      {
+        "key": "field0",
+        "label": "Purchase",
+        "type": "text"
+      },
+      {
+        "key": "field1",
+        "label": "Amount",
+        "type": "number"
+      },
+      {
+        "key": "field2",
+        "label": "Category",
+        "options": [
+          "Food",
+          "Travel",
+          "Housing",
+          "Other"
+        ]
+      },
+      {
+        "key": "field3",
+        "label": "Date",
+        "type": "date"
+      }
+    ]
+  },
+  {
+    "id": "contacts",
+    "title": "Contact management application",
+    "course": 5,
+    "kind": "records",
+    "brief": "Create an address book with private contact notes and organization search.",
+    "tests": "Create two contacts for one organization. Edit a phone number with a leading zero and verify it stays intact.",
+    "major": false,
+    "hours": 2,
+    "noun": "contact",
+    "fields": [
+      {
+        "key": "field0",
+        "label": "Name",
+        "type": "text"
+      },
+      {
+        "key": "field1",
+        "label": "Email",
+        "type": "email"
+      },
+      {
+        "key": "field2",
+        "label": "Phone",
+        "type": "text"
+      },
+      {
+        "key": "field3",
+        "label": "Organization",
+        "type": "text"
+      },
+      {
+        "key": "field4",
+        "label": "Notes",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "id": "itinerary",
+    "title": "Travel management platform",
+    "course": 5,
+    "kind": "records",
+    "brief": "Plan trips and inspect a running budget across selected destinations and booking states.",
+    "tests": "Plan two trips. Move one to Booked and compare the filtered budget with the combined budget.",
+    "major": true,
+    "hours": 4,
+    "noun": "trip",
+    "fields": [
+      {
+        "key": "field0",
+        "label": "Destination",
+        "type": "text"
+      },
+      {
+        "key": "field1",
+        "label": "Departure",
+        "type": "date"
+      },
+      {
+        "key": "field2",
+        "label": "Budget",
+        "type": "number"
+      },
+      {
+        "key": "field3",
+        "label": "Status",
+        "options": [
+          "Planned",
+          "Booked",
+          "Completed"
+        ]
+      },
+      {
+        "key": "field4",
+        "label": "Itinerary",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "id": "shortlist",
+    "title": "Job portal",
+    "course": 5,
+    "kind": "jobs",
+    "brief": "Let employers post openings, applicants submit private cover letters and owners close recruitment.",
+    "tests": "Post a job as A. Apply as B, then sign in as C and check that B’s cover letter is absent. Close as A and reject further applications.",
+    "major": true,
+    "hours": 5
+  },
+  {
+    "id": "academy",
+    "title": "Learning management system",
+    "course": 5,
+    "kind": "academy",
+    "brief": "Publish short lessons, assess answers on the server and persist progress for each learner.",
+    "tests": "Publish a lesson as A. Submit one wrong and one correct answer as B. Reload and confirm one pass, then verify A sees the count.",
+    "major": true,
+    "hours": 6
+  },
+  {
+    "id": "store",
+    "title": "E-commerce platform",
+    "course": 5,
+    "kind": "shop",
+    "brief": "Search a classroom product catalog, place practice orders at server prices and cancel your own orders. No live payments.",
+    "tests": "Add two notebooks, place an order, refresh and cancel it. Confirm a second account cannot cancel the first account’s order.",
+    "major": true,
+    "hours": 6,
+    "catalog": [
+      {
+        "sku": "n",
+        "name": "Notebook",
+        "price": 12000
+      },
+      {
+        "sku": "p",
+        "name": "Pen set",
+        "price": 6500
+      },
+      {
+        "sku": "b",
+        "name": "Book stand",
+        "price": 39900
+      }
+    ]
+  },
+  {
+    "id": "community",
+    "title": "Social media application",
+    "course": 5,
+    "kind": "social",
+    "brief": "Share messages in channels, reply to classmates and react once per post. Open views poll for changes every 1.5 seconds.",
+    "tests": "Open two browsers with distinct accounts. Post from A, like and reply as B, then verify only A can remove the original.",
+    "major": true,
+    "hours": 5
+  },
+  {
+    "id": "next-notes",
+    "title": "Notes application",
+    "course": 4,
+    "kind": "records",
+    "brief": "Keep private notes organized by notebook with searchable text and update history through the latest edit time.",
+    "tests": "Save a paragraph, reload and search by a word in the middle. Sign in with a different account and verify it is absent.",
+    "major": false,
+    "hours": 2,
+    "noun": "note",
+    "fields": [
+      {
+        "key": "field0",
+        "label": "Title",
+        "type": "text"
+      },
+      {
+        "key": "field1",
+        "label": "Notebook",
+        "type": "text"
+      },
+      {
+        "key": "field2",
+        "label": "Contents",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "id": "next-planner",
+    "title": "Task management application",
+    "course": 4,
+    "kind": "records",
+    "brief": "Plan deadlines and move tasks from planned to active to complete.",
+    "tests": "Add two tasks. Finish one, reload and filter by Done. The completed task should remain.",
+    "major": true,
+    "hours": 4,
+    "noun": "task",
+    "fields": [
+      {
+        "key": "field0",
+        "label": "Task",
+        "type": "text"
+      },
+      {
+        "key": "field1",
+        "label": "Deadline",
+        "type": "date"
+      },
+      {
+        "key": "field2",
+        "label": "Priority",
+        "options": [
+          "High",
+          "Normal",
+          "Low"
+        ]
+      },
+      {
+        "key": "field3",
+        "label": "State",
+        "options": [
+          "Planned",
+          "Doing",
+          "Done"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "next-travel",
+    "title": "Travel planning workspace",
+    "course": 4,
+    "kind": "records",
+    "brief": "Plan trips and inspect a running budget across selected destinations and booking states.",
+    "tests": "Plan two trips. Move one to Booked and compare the filtered budget with the combined budget.",
+    "major": false,
+    "hours": 2,
+    "noun": "trip",
+    "fields": [
+      {
+        "key": "field0",
+        "label": "Destination",
+        "type": "text"
+      },
+      {
+        "key": "field1",
+        "label": "Departure",
+        "type": "date"
+      },
+      {
+        "key": "field2",
+        "label": "Budget",
+        "type": "number"
+      },
+      {
+        "key": "field3",
+        "label": "Status",
+        "options": [
+          "Planned",
+          "Booked",
+          "Completed"
+        ]
+      },
+      {
+        "key": "field4",
+        "label": "Itinerary",
+        "type": "textarea"
+      }
+    ]
+  },
+  {
+    "id": "next-academy",
+    "title": "Full-stack educational platform",
+    "course": 4,
+    "kind": "academy",
+    "brief": "Publish short lessons, assess answers on the server and persist progress for each learner.",
+    "tests": "Publish a lesson as A. Submit one wrong and one correct answer as B. Reload and confirm one pass, then verify A sees the count.",
+    "major": true,
+    "hours": 6
+  },
+  {
+    "id": "next-store",
+    "title": "Full-stack e-commerce application",
+    "course": 4,
+    "kind": "shop",
+    "brief": "Search a classroom product catalog, place practice orders at server prices and cancel your own orders. No live payments.",
+    "tests": "Add two notebooks, place an order, refresh and cancel it. Confirm a second account cannot cancel the first account’s order.",
+    "major": true,
+    "hours": 6,
+    "catalog": [
+      {
+        "sku": "n",
+        "name": "Notebook",
+        "price": 12000
+      },
+      {
+        "sku": "p",
+        "name": "Pen set",
+        "price": 6500
+      },
+      {
+        "sku": "b",
+        "name": "Book stand",
+        "price": 39900
+      }
+    ]
+  },
+  {
+    "id": "next-blog",
+    "title": "Blog website",
+    "course": 4,
+    "kind": "blog",
+    "brief": "Write and edit articles, manage private drafts and publish to other registered readers.",
+    "tests": "Create a private draft as A. Sign in as B and confirm it is absent. Publish as A, then check that B can read but cannot edit the post.",
+    "major": false,
+    "hours": 2
+  },
+  {
+    "id": "room-chat",
+    "title": "Real-time chat application",
+    "course": 5,
+    "kind": "chat",
+    "major": true,
+    "hours": 5,
+    "brief": "Send messages to shared rooms. Receive live change notifications and recover the latest messages after reconnecting.",
+    "tests": "Register different users in two browser profiles. Send a message to Study, verify the second window updates without reloading, then reload to check persistence."
+  },
+  {
+    "id": "next-auth-lab",
+    "course": 4,
+    "title": "Authentication system",
+    "kind": "auth",
+    "major": false,
+    "hours": 3,
+    "brief": "Register and sign in, inspect your session lifetime, change a password and revoke the current session.",
+    "tests": "Use fictional credentials. Change the password, verify the session ends and check that only the new password works."
+  },
+  {
+    "id": "mern-auth-lab",
+    "course": 5,
+    "title": "Authentication system",
+    "kind": "auth",
+    "major": false,
+    "hours": 3,
+    "brief": "Register and sign in, inspect your session lifetime, change a password and revoke the current session.",
+    "tests": "Use fictional credentials. Change the password, verify the session ends and check that only the new password works."
+  },
+  {
+    "course": 4,
+    "id": "short-links",
+    "kind": "links",
+    "title": "URL shortener",
+    "major": false,
+    "hours": 3,
+    "brief": "Create compact private links that show the full HTTPS destination before you choose to visit it.",
+    "tests": "Save an HTTPS URL. Inspect the short link while signed in, remove it and revisit the same path. Verify the old path no longer offers a destination."
+  },
+  {
+    "course": 4,
+    "id": "file-shelf",
+    "kind": "files",
+    "title": "File upload application",
+    "major": false,
+    "hours": 3,
+    "brief": "Upload and retrieve small UTF-8 text files. Keep every user's documents separate and reject non-text payloads.",
+    "tests": "Upload a short note.txt and download a copy. Try a renamed binary file, an invalid name and a file over 8000 bytes. Confirm a second account cannot see the original."
+  },
+  {
+    "course": 4,
+    "id": "support-desk",
+    "kind": "dashboard",
+    "title": "Admin dashboard",
+    "major": false,
+    "hours": 3,
+    "brief": "Build a support queue where learners can read their own tickets and the designated operator can resolve or reopen requests.",
+    "tests": "Register your test operator. Set ADMIN_ID in .env to its exact workshopusers document ID from Compass and restart. Create a ticket with another account, resolve as operator and confirm the status from both accounts."
+  },
+  {
+    "course": 4,
+    "id": "illustrations",
+    "kind": "gallery",
+    "title": "Image gallery",
+    "major": false,
+    "hours": 3,
+    "brief": "Design SVG landscapes, save their palettes and names, and organize favorites across browser sessions.",
+    "tests": "Create two different palettes, mark one favorite and reload. Filter to favorites, then remove the starred item."
+  },
+  {
+    "course": 4,
+    "id": "next-inventory",
+    "kind": "records",
+    "title": "CRUD application",
+    "major": false,
+    "hours": 2,
+    "noun": "inventory item",
+    "fields": [
+      {
+        "key": "field0",
+        "label": "Stock code",
+        "type": "text"
+      },
+      {
+        "key": "field1",
+        "label": "Description",
+        "type": "text"
+      },
+      {
+        "key": "field2",
+        "label": "Stock quantity",
+        "type": "number"
+      }
+    ],
+    "brief": "Catalog stock codes and quantities with full create, read, update and delete operations.",
+    "tests": "Add three records, change a quantity, reload and delete the changed item. Compare the new total with the two remaining quantities."
+  }
+]

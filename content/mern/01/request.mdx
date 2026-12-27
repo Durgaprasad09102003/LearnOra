@@ -1,0 +1,21 @@
+## Follow one note through the stack
+
+A full-stack application connects a user interface, a service and persistent storage. In MERN, React handles the interface, Express maps HTTP requests to functions, Node runs those functions and MongoDB stores documents. Picture a library desk where the reader asks for a book and a librarian consults the shelves.
+
+Start with a service that returns one note from memory. That removes the database and browser application as possible sources of errors. Open a terminal and run these commands.
+
+```sh
+mkdir notes-api
+cd notes-api
+npm init -y
+npm install express
+node server.mjs
+```
+
+Save the downloaded file as server.mjs before the last command. The process waits for requests. Open http://127.0.0.1:4000/api/notes and expect one object with a title. Stop with Ctrl+C.
+
+## Trace the response
+
+Import loads the Express factory. Calling it produces the app. The get method registers a path and handler. When a matching request arrives, res.json serializes the array and sends a response. A React client can use fetch to request this address and decode the response.
+
+Reloading the source file does not automatically restart this command. Restart it after editing. If you see an address-in-use error, check which terminal already runs the server. The memory array resets on every restart. Durable notes require a database.

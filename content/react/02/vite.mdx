@@ -1,0 +1,26 @@
+## Install the tools
+
+Install Node.js with npm and a text editor such as VS Code. Use a supported Node LTS version. Open a new terminal so it can see the installed commands. On Windows PowerShell, macOS Terminal or Linux run the commands below. If PowerShell blocks npm scripts, use npm.cmd in place of npm.
+
+```sh
+node --version
+npm --version
+npm create vite@latest fruit-shop -- --template react
+cd fruit-shop
+npm install
+npm run dev
+```
+
+The first two commands print versions. The third asks npm to run the Vite scaffolding tool in a new folder with the React template. The extra separator passes options through npm. Change into the generated folder before installing packages. Open the URL printed by the development server. Press Ctrl+C to stop it.
+
+## Walk the files in execution order
+
+The browser starts with index.html. Its root element is a mounting point. A module script loads src/main.jsx, where createRoot connects React to that element and render starts the component tree. Replace the contents of src/App.jsx with the example below, adding an export default before function App. In this playground the mount and export are handled for you.
+
+The src stylesheets control appearance. Imported images under src/assets are processed by the build, while public holds files served by path. package.json records scripts and dependencies. The lockfile records resolutions. npm recreates node_modules from them. Do not edit installed packages to fix your application.
+
+Vite configuration enables plugins. ESLint configuration describes code checks. The ignore file excludes generated work from Git. README contains project instructions. The ESLint editor extension can surface mistakes while you work.
+
+## Check the production version
+
+Run npm run build to produce dist, then npm run preview to inspect that build. A blank page often means the root ID or import path is wrong. Inspect the browser console first. If npm reports a missing script, check that your terminal is in the directory containing package.json.

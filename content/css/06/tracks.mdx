@@ -1,0 +1,11 @@
+## Count tracks before items
+
+Grid divides a rectangle into rows and columns. Explicit columns come from grid-template-columns. Unspecified rows can be created automatically as more children arrive. Unlike a set of wrapped flex lines, adjacent rows can share column sizes.
+
+In the starter two generated boxes and the text form three grid items. After subtracting two gaps of 10px the browser allocates remaining room to the fraction tracks. With equal tracks each takes one third when content minimums allow it.
+
+## Predict the width
+
+For a 420px container with two gaps of 10px, 400px remains. A 1fr 2fr 1fr template distributes it into four parts. The center uses 200px, each side 100px. Narrow the preview to see how long words constrain tracks. Use minmax with a zero minimum and a wrapping rule when content needs to shrink.
+
+For a gallery with an unknown count, repeat combined with auto-fit and minmax can add columns as space allows.

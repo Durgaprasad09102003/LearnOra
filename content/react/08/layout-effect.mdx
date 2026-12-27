@@ -1,0 +1,18 @@
+## Measure a node after it exists
+
+A tooltip may need to know the width of an element before choosing a position. During rendering the new DOM may not exist. After React commits the nodes, a layout effect can measure the browser layout before the next paint.
+
+In the example the box width depends on its text. A ref provides the element. GetBoundingClientRect reports the border box in CSS pixels. The effect rounds the measurement and updates the width label. Because the text is a dependency, changing it requests a fresh measurement.
+
+## Understand the cost
+
+Layout effects and updates they schedule can delay the browser's paint. Prefer CSS layout when a rule can handle placement. Prefer a regular effect for work like subscriptions that does not require measuring before display. A window resize does not change text, so a production component tracking container changes would also need a ResizeObserver with cleanup.
+
+Try measuring a short label followed by a longer phrase. The exact number depends on fonts. Check the direction of change instead of assuming one fixed pixel value.
+
+<details lang="te">
+<summary>తెలుగులో వివరణ</summary>
+
+DOM లో భాగం చేరిన తర్వాత, తెరపై కనిపించే ముందు దాని పరిమాణాన్ని కొలవడానికి useLayoutEffect వాడవచ్చు. ఎక్కువ పని చేస్తే పేజీ కనిపించడం ఆలస్యం అవుతుంది.
+
+</details>

@@ -1,0 +1,11 @@
+## Find the external system
+
+A timer belongs to the browser. It can keep calling a function long after a component disappears. Starting it inside the component body creates another timer on every render. An effect gives React a way to start work after committing the UI and undo it later.
+
+The first argument is a setup function. It starts the interval and returns a cleanup function. The second argument lists reactive values read by setup. When delay changes, React cleans up the old interval before starting another. Cleanup also runs when the component leaves the tree.
+
+## Avoid a stale count
+
+The interval callback closes over values from the render that created it. Using count plus one from that snapshot could repeatedly request the same number. A functional update reads the current pending value instead. The setter has stable identity. Delay is the only changing input that this setup needs.
+
+In development Strict Mode may perform a setup, cleanup and setup cycle to expose missing cleanup. A steadily accelerating counter suggests leaked intervals. Ordinary derived values such as twice the count belong in rendering and need no effect. Timers are approximate, so use timestamps when elapsed time must be accurate.

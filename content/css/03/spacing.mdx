@@ -1,0 +1,32 @@
+## Find the edge
+
+Start with the HTML element `<div class="card">Inside the card</div>`. The class gives it a reusable label. CSS (Cascading Style Sheets) describes how matching elements look. Your goal is to control the space around the label without pushing the whole card away from its neighbors.
+
+```css
+.card {
+  padding: 12px;
+  border: 2px solid indigo;
+  margin: 24px;
+}
+```
+
+The dot selects elements with that class. Braces group declarations. Each declaration pairs a property with a value. Here px means CSS pixels. The border combines width, line style and color.
+
+## Picture a framed photo
+
+Read the box from its center outward. Content is the photo. Padding is the mat between photo and frame. Border is the frame. Margin separates it from the next frame. A single length sets all four edges. Two lengths set top and bottom first, then left and right.
+
+With the default content-box sizing, a specified width of 200px plus two 12px padding edges and two 2px borders makes a 228px box before margins. That surprises people when two cards no longer fit side by side.
+
+```css
+.card {
+  box-sizing: border-box;
+  width: 200px;
+  padding: 12px 20px;
+  border: 2px solid indigo;
+}
+```
+
+Now the declared width includes padding and border. Subtract 40 and 4 to get 156px for content. Avoid setting a fixed height for text that might wrap when a reader zooms.
+
+Run the example. The lavender area shows the padding. If you increase margin instead, the white gap grows and the text stays just as close to the frame.

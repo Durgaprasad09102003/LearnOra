@@ -1,0 +1,11 @@
+## Choose the response format
+
+A page returns a React tree for readers. A route handler can return data for another program. Save this example in app/api/books/route.ts inside reading-room. Run npm run dev and open /api/books?q=tea. The browser shows a JSON array containing Tea.
+
+Next calls the exported GET function with a Request. The URL constructor separates the path from the query string. SearchParams.get returns a string or null. The fallback supplies an empty string for an omitted search. Every title includes an empty string so the whole catalog appears.
+
+## Decide how to represent failure
+
+No matches for a valid filter is an ordinary result. Send an empty array. A query exceeding a documented length limit is an invalid request. Send an explanatory body and a 400 status so a client knows to change input.
+
+Use the browser Network panel to verify both status and body. A plain object returned directly from a route handler is insufficient. Response.json serializes the value and supplies the content type.

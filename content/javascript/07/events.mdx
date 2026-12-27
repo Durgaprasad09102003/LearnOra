@@ -1,0 +1,11 @@
+## Start with the document tree
+
+The document object represents the current page. CreateElement constructs a node. Setting textContent assigns text without interpreting it as HTML. Append connects a node to its parent and makes it visible.
+
+A click travels through ancestors to the target and then bubbles back up. A listener on the surrounding list can therefore handle buttons that were added later. This is called event delegation. CurrentTarget refers to the listener's container. Target refers to the element that received the click.
+
+## Guard the action
+
+A list can include other controls and blank space. Check the target before removing anything. Closest walks up from an element to find a matching ancestor. It also handles a click on a nested icon inside a button. Keep the boundary of the list in mind when using it in a larger document.
+
+Run and click a fruit. At first the handler logs the name. After the edit the clicked button should disappear while the others remain.

@@ -1,0 +1,33 @@
+## From an address to a page
+
+When you visit a web address, your browser asks another computer, the server, for a resource. A server can send text describing a page. You can also open a file directly on your own computer. Either way the browser needs to decide which words are a title, which belong together and which should appear in sequence.
+
+HTML stands for HyperText Markup Language. Markup labels content, much like a recipe editor marking the dish name and numbering the instructions. Our goal is to build a recipe that still makes sense without any styling.
+
+## Read an element
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Kitchen notebook</title>
+  </head>
+  <body>
+    <main>
+      <h1>Lime water</h1>
+      <p>Ready in two minutes.</p>
+    </main>
+  </body>
+</html>
+```
+
+Save this as `index.html` in a plain text editor and open it in a browser. Expect “Kitchen notebook” on the tab and “Lime water” in the page. The doctype selects modern rendering rules. The outer element declares English as the language. The head contains information about the document, including the character encoding. The body holds visible content.
+
+The opening tag `<p>` starts a paragraph. The slash in `</p>` ends it. Together with the words between them they form an element. The browser builds a tree called the DOM. Both the heading and paragraph are children of main. Close the inner element before closing its parent.
+
+## Give steps an order
+
+An ordered list, `ol`, numbers its children. Each `li` represents one item. Writing numbers into plain paragraphs makes inserting a step tedious and loses the list structure for readers using assistive technology. Use an unordered list, `ul`, for ingredients when sequence is irrelevant.
+
+The editor below supplies a document around your fragment. Run it once, add a step, then insert one before the first. Check that the browser renumbers all three.

@@ -1,0 +1,11 @@
+## Start at the narrowest width
+
+A mobile-first style sheet describes the smallest layout without a condition. Larger layouts add changes when enough space becomes available. A breakpoint should protect readability or fit. Choose it by observing the layout as you resize.
+
+The example uses a narrow blue card by default. At a viewport width of at least 480 CSS pixels the media query applies another background. Run and resize the preview. The relevant viewport is the iframe itself. A physical phone model does not determine the result.
+
+## Distinguish parent from viewport
+
+A card inside a desktop sidebar can be narrow even on a wide monitor. A container query can base the decision on a parent with container-type inline-size. Use viewport queries for page-level decisions and container queries for reusable pieces.
+
+The min function keeps the card at most 36rem while allowing it to shrink. Border-box includes padding in its width. Without it, an outer width of 100 percent plus padding could create horizontal scrolling.

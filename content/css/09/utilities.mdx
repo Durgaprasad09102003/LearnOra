@@ -1,0 +1,11 @@
+## Read single-purpose classes
+
+A utility describes one styling decision such as padding, color or radius. Combining small classes lets you see several choices near the element. The starter uses ordinary CSS to show the mechanism. The sandbox does not compile Tailwind directives.
+
+Switch to the HTML file and replace card with pad surface rounded. Run to observe the three rules cooperating. A framework such as Tailwind produces utility classes from recognized names. Responsive and dark variants add conditions to those rules. Keep complete class names in source so the build can detect them.
+
+## Decide what to extract
+
+When several screens repeat the same pattern, extract a shared component with a small set of variants. A CSS Module is another way to keep named styles local. In a Next.js project, a file such as Card.module.css exports a class mapping. Import that object and read its card property in className.
+
+Return the HTML tab to its original card class for this exercise. Apply utility declarations to the existing class using selector lists. This demonstrates how a semantic class can share individual rules without copying their bodies.

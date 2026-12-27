@@ -1,0 +1,34 @@
+## Give a calculation a name
+
+A shop needs a new total whenever the quantity changes. JavaScript lets you describe the calculation once. A value is a piece of information, such as the number 12. A variable gives a value a name so later instructions can refer to it.
+
+```js
+const price = 12;
+const count = 3;
+// Multiply the unit price by the number of items.
+const total = price * count;
+console.log(total);
+```
+
+Read from top to bottom. Each `const` creates a binding that cannot be reassigned. The equals sign supplies its initial value. The engine looks up both names on the right, multiplies with the star operator and stores 36. The last line calls a function, a reusable operation, to display that value in the console.
+
+## Catch a surprising receipt
+
+```js
+const input = "3";
+console.log(input + 1);
+console.log(Number(input) + 1);
+```
+
+A form field commonly supplies text. Quotation marks also give us text, called a string. The first line of output is 31 because plus joins text when one side is a string. The second is 4 because Number converts the text before addition. Check for empty input first since Number converts an empty string to zero.
+
+Think of total as a printed receipt. It records the result at the time the expression ran. To compute it again with different quantities, put the calculation in a function.
+
+```js
+function subtotal(quantity) {
+  return 12 * quantity;
+}
+console.log(subtotal(2)); // 24
+```
+
+The parameter quantity gets the argument 2 for this call. Return hands the result back to the caller. In the exercise check for 31 with three items and 19 with two. If you see 21 for three, you discounted every item.

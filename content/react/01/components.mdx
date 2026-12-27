@@ -1,0 +1,51 @@
+## One recipe, two counters
+
+A fruit poll needs a button per fruit. Copying a whole handler and display for each option makes even a small wording change repetitive. A component is a reusable description. Think of a recipe and the individual dishes made from it. Each dish can have a different topping.
+
+First separate the name from its presentation.
+
+```jsx
+function Label({name}) {
+  return <strong>{name}</strong>;
+}
+function App() {
+  return <Label name="Lime" />;
+}
+```
+
+App is the parent because its output includes Label. The child receives an object of inputs called props. The braces in the function parameter extract the name property. The braces inside strong display its value. Expect bold Lime. Change the capital L to lowercase in the tag and the browser gets an ordinary label element instead of your function.
+
+## Decide who remembers the votes
+
+```jsx
+function Vote({name}) {
+  const [votes, setVotes] = React.useState(0);
+  return (
+    <button onClick={() => setVotes(v => v + 1)}>
+      {name}: {votes}
+    </button>
+  );
+}
+```
+
+The parent chooses the name. Each Vote remembers its own number. The update function takes the previous number and returns its successor. If you replaced the state line with a local variable initialized to zero, the variable would be created again on every call and changing it would never ask React to update the display.
+
+## Identity matters
+
+```jsx
+function App() {
+  return (
+    <section>
+      <h1>Pick a fruit</h1>
+      <Vote name="Pear" />
+      <Vote name="Apple" />
+    </section>
+  );
+}
+```
+
+The two buttons occupy different positions in the tree. Click Pear twice and Apple once. Expect Pear 2 and Apple 1. React can keep each value while the same component type remains at that position. Removing a button entirely discards its local state. In a sortable list, supply a stable item identifier as the key so identity follows the fruit as it moves.
+
+**Interview check.** What if only one vote is allowed across all options? Move the selected fruit into the closest shared parent. Give each child its selected status and a function to call when clicked. Now there is one place to enforce the rule.
+
+In this exercise keep votes independent. Test the two counters in alternating order and check that each click changes only its own label.

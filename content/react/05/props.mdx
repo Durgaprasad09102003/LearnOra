@@ -1,0 +1,11 @@
+## A readable contract
+
+Props are inputs that a parent supplies to a child. Imagine an order ticket passed to a kitchen. The kitchen reads the ticket and signals when a dish is ready. It should not secretly rewrite the customer order.
+
+The product prop is an object with a name and price. Destructuring extracts it and the onPick function. The default currency applies when the prop is missing or undefined. Passing null is an explicit choice and does not trigger that default.
+
+## Follow a click
+
+App owns the selected name. It supplies its setter as a function. Product waits until a click, then calls the function with the product name. App now renders again and displays Tea. Calling onPick directly while rendering would schedule updates before a click.
+
+Treat props as read-only snapshots. For a discount compute a new local price instead of assigning into product.price. Another component may be displaying the very same object. When intermediate components merely pass a value through many levels, consider composition or context after checking whether the data can live closer to its users.
